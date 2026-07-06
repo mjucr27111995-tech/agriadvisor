@@ -236,15 +236,24 @@ HTML_PAGE = """<!DOCTYPE html>
 
         function renderA2UI(text) {
             let html = escapeHtml(text);
-            html = html.split('\\n').join('\n');
-            html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-            html = html.replace(/^### (.+)$/gm, '<div style="font-size:1.1em;font-weight:bold;margin:12px 0 6px;color:#2d7a3a">$1</div>');
-            html = html.replace(/^## (.+)$/gm, '<div style="font-size:1.2em;font-weight:bold;margin:14px 0 8px;color:#1b5e20">$1</div>');
-            html = html.replace(/^[•\-\*] (.+)$/gm, '<div style="padding:4px 0 4px 16px;border-left:3px solid #4caf50">$1</div>');
-            html = html.replace(/(\d+)\.\s(.+?)(?=\n|$)/g, '<div style="padding:6px 12px;margin:4px 0;background:#f1f8e9;border-radius:8px"><strong>$1.</strong> $2</div>');
-            html = html.replace(/(₹[\d,]+(?:\/\w+)?)/g, '<span style="background:#e8f5e9;padding:2px 6px;border-radius:4px;font-weight:bold;color:#2e7d32">$1</span>');
-            html = html.replace(/\n/g, '<br>');
-            return html;
+            var lines = html.split('\\n');
+            var result = '';
+            for (var i = 0; i < lines.length; i++) {
+                var line = lines[i];
+                if (line.startsWith('## ')) {
+                    result += '<div style="font-size:1.2em;font-weight:bold;margin:14px 0 8px;color:#1b5e20">' + line.substring(3) + '</div>';
+                } else if (line.startsWith('### ')) {
+                    result += '<div style="font-size:1.1em;font-weight:bold;margin:12px 0 6px;color:#2d7a3a">' + line.substring(4) + '</div>';
+                } else if (line.startsWith('- ') || line.startsWith('* ')) {
+                    result += '<div style="padding:4px 0 4px 16px;border-left:3px solid #4caf50">' + line.substring(2) + '</div>';
+                } else if (line.match(/^[0-9]+\\./)) {
+                    result += '<div style="padding:6px 12px;margin:4px 0;background:#f1f8e9;border-radius:8px">' + line + '</div>';
+                } else {
+                    result += line + '<br>';
+                }
+            }
+            result = result.replace(/₹([0-9,]+)/g, '<span style="background:#e8f5e9;padding:2px 6px;border-radius:4px;font-weight:bold;color:#2e7d32">₹$1</span>');
+            return result;
         }
 
         function sendExample(el) { input.value = el.textContent; send(); }
