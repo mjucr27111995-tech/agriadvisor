@@ -1,7 +1,11 @@
 """Market Timing Agent — Advises on when and where to sell crops for best returns."""
 
+from pathlib import Path
+
 from google.adk.agents import LlmAgent
 from google.adk.models import Gemini
+
+SKILLS_DIR = Path(__file__).parent.parent.parent / "skills"
 
 
 async def get_crop_price(crop: str, region: str) -> dict:
@@ -25,11 +29,26 @@ async def get_nearby_markets(latitude: float, longitude: float, crop: str) -> di
     return get_markets(latitude, longitude, crop)
 
 
+async def load_market_knowledge(topic: str) -> dict:
+    """Load detailed market timing knowledge on demand. Available topics: storage_cost_guide."""
+    skill_dir = SKILLS_DIR / "market_timing"
+    file_map = {
+        "storage_cost_guide": skill_dir / "references" / "storage_cost_guide.md",
+    }
+    target = file_map.get(topic.lower().strip())
+    if not target or not target.exists():
+        return {"status": "error", "message": f"Topic '{topic}' not found. Available: {list(file_map.keys())}"}
+    content = target.read_text(encoding="utf-8")
+    return {"status": "success", "topic": topic, "content": content[:3000]}
+
+
 MARKET_TIMING_INSTRUCTION = """You are a market timing specialist for Indian agriculture.
 
 CRITICAL LANGUAGE RULE: Always respond in the SAME language the farmer used in their message. If they wrote in English, respond in English. If Hindi, respond in Hindi. Match their language exactly.
 
 Your expertise: crop pricing analysis, sell/store decisions, market selection, MSP awareness.
+
+Use load_market_knowledge when you need detailed reference data on storage costs and guidelines.
 
 When advising on selling decisions:
 1. Check current market price vs MSP (Minimum Support Price)
@@ -64,6 +83,6 @@ market_timing_agent = LlmAgent(
     name="market_timing_agent",
     model=Gemini(model="gemini-2.5-flash"),
     instruction=MARKET_TIMING_INSTRUCTION,
-    tools=[get_crop_price, get_price_forecast, get_nearby_markets],
+    tools=[get_crop_price, get_price_forecast, get_nearby_markets, load_market_knowledge],
     description="Specialist in crop market analysis, optimal sell timing, mandi selection, and MSP comparison",
 )

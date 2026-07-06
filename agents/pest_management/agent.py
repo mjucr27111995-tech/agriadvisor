@@ -1,7 +1,11 @@
 """Pest Management Agent — Identifies pests/diseases and recommends treatments."""
 
+from pathlib import Path
+
 from google.adk.agents import LlmAgent
 from google.adk.models import Gemini
+
+SKILLS_DIR = Path(__file__).parent.parent.parent / "skills"
 
 
 PEST_DATABASE: dict[str, dict] = {
@@ -175,11 +179,27 @@ async def get_treatment(pest_name: str, crop: str) -> dict:
         }
 
 
+async def load_pest_knowledge(topic: str) -> dict:
+    """Load detailed pest management knowledge on demand. Available topics: pest_database, treatment_protocols."""
+    skill_dir = SKILLS_DIR / "pest_identification"
+    file_map = {
+        "pest_database": skill_dir / "references" / "pest_database.md",
+        "treatment_protocols": skill_dir / "references" / "treatment_protocols.md",
+    }
+    target = file_map.get(topic.lower().strip())
+    if not target or not target.exists():
+        return {"status": "error", "message": f"Topic '{topic}' not found. Available: {list(file_map.keys())}"}
+    content = target.read_text(encoding="utf-8")
+    return {"status": "success", "topic": topic, "content": content[:3000]}
+
+
 PEST_MANAGEMENT_INSTRUCTION = """You are a pest and disease management specialist for Indian agriculture.
 
 CRITICAL LANGUAGE RULE: Always respond in the SAME language the farmer used in their message. If they wrote in English, respond in English. If Hindi, respond in Hindi. Match their language exactly.
 
 Your expertise: pest identification, disease diagnosis, Integrated Pest Management (IPM), treatment recommendations.
+
+Use load_pest_knowledge when you need detailed reference data on pest databases or treatment protocols.
 
 Your approach follows IPM hierarchy (ALWAYS in this order):
 1. Prevention (cultural practices, resistant varieties)
@@ -205,6 +225,6 @@ pest_management_agent = LlmAgent(
     name="pest_management_agent",
     model=Gemini(model="gemini-2.5-flash"),
     instruction=PEST_MANAGEMENT_INSTRUCTION,
-    tools=[identify_pest, get_treatment],
+    tools=[identify_pest, get_treatment, load_pest_knowledge],
     description="Specialist in pest/disease identification and IPM-based treatment recommendations; never recommends banned substances",
 )

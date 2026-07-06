@@ -214,7 +214,7 @@ HTML_PAGE = """<!DOCTYPE html>
             const div = document.createElement('div');
             div.className = 'message ' + (isUser ? 'user' : 'bot');
             const avatarIcon = isUser ? '👨‍🌾' : '🌱';
-            let bubbleContent = escapeHtml(text);
+            let bubbleContent = isUser ? escapeHtml(text) : renderA2UI(text);
             if (!isUser) {
                 bubbleContent += '<br><button class="speak-btn" onclick="readAloud(this)">🔊 Read Aloud</button>';
             }
@@ -231,7 +231,20 @@ HTML_PAGE = """<!DOCTYPE html>
         }
 
         function escapeHtml(text) {
-            return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\\n/g,'<br>');
+            return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        }
+
+        function renderA2UI(text) {
+            let html = escapeHtml(text);
+            html = html.replace(/\\n/g, '\n');
+            html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+            html = html.replace(/^### (.+)$/gm, '<div style="font-size:1.1em;font-weight:bold;margin:12px 0 6px;color:#2d7a3a">$1</div>');
+            html = html.replace(/^## (.+)$/gm, '<div style="font-size:1.2em;font-weight:bold;margin:14px 0 8px;color:#1b5e20">$1</div>');
+            html = html.replace(/^[•\-\*] (.+)$/gm, '<div style="padding:4px 0 4px 16px;border-left:3px solid #4caf50">$1</div>');
+            html = html.replace(/(\d+)\.\s(.+?)(?=\n|$)/g, '<div style="padding:6px 12px;margin:4px 0;background:#f1f8e9;border-radius:8px"><strong>$1.</strong> $2</div>');
+            html = html.replace(/(₹[\d,]+(?:\/\w+)?)/g, '<span style="background:#e8f5e9;padding:2px 6px;border-radius:4px;font-weight:bold;color:#2e7d32">$1</span>');
+            html = html.replace(/\n/g, '<br>');
+            return html;
         }
 
         function sendExample(el) { input.value = el.textContent; send(); }
@@ -304,9 +317,24 @@ async def chat(request: ChatRequest):
                 )
                 break
 
-    return ChatResponse(
-        response="".join(response_parts) if response_parts else "I couldn't process that. Please try again."
-    )
+    full_response = "".join(response_parts) if response_parts else "I couldn't process that. Please try again."
+
+    # Gap Fix #2: Policy Server — validate response before sending to farmer
+    from security.policy_server import PolicyServer
+    try:
+        policy = PolicyServer()
+        result = policy.validate_response(full_response)
+        if not result.allowed:
+            full_response = (
+                "I was about to recommend something potentially unsafe. "
+                "Let me provide a safer alternative.\n\n"
+                "Please consult your local agricultural extension officer "
+                "for guidance on chemical treatments."
+            )
+    except Exception:
+        pass
+
+    return ChatResponse(response=full_response)
 
 
 if __name__ == "__main__":
