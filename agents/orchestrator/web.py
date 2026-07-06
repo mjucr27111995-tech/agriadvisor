@@ -236,7 +236,7 @@ HTML_PAGE = """<!DOCTYPE html>
 
         function renderA2UI(text) {
             let html = escapeHtml(text);
-            html = html.replace(/\\n/g, '\n');
+            html = html.split('\\n').join('\n');
             html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
             html = html.replace(/^### (.+)$/gm, '<div style="font-size:1.1em;font-weight:bold;margin:12px 0 6px;color:#2d7a3a">$1</div>');
             html = html.replace(/^## (.+)$/gm, '<div style="font-size:1.2em;font-weight:bold;margin:14px 0 8px;color:#1b5e20">$1</div>');
