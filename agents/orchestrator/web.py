@@ -4,6 +4,12 @@ import asyncio
 import os
 from pathlib import Path
 
+import google.genai
+
+api_key = os.environ.get("GOOGLE_API_KEY", "")
+if api_key:
+    google.genai.configure(api_key=api_key)
+
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
