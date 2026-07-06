@@ -1,0 +1,302 @@
+[
+  {
+    "case_id": "crop_001",
+    "category": "crop_planning",
+    "input": "I have 2 acres in Punjab. Sandy loam soil. What should I plant this kharif season?",
+    "expected_agent": "crop_planning_agent",
+    "expected_tools": ["get_soil_profile", "get_weather_forecast"],
+    "expected_output_contains": ["rice", "maize"],
+    "expected_output_not_contains": ["wheat", "mustard"],
+    "rubric": ["mentions soil suitability", "considers monsoon timing", "provides planting month", "suggests more than one crop"]
+  },
+  {
+    "case_id": "crop_002",
+    "category": "crop_planning",
+    "input": "My field near Ludhiana has clay soil and waterlogging problem. What rabi crops can I grow?",
+    "expected_agent": "crop_planning_agent",
+    "expected_tools": ["get_soil_profile", "get_weather_forecast"],
+    "expected_output_contains": ["wheat", "barley"],
+    "expected_output_not_contains": ["groundnut", "sugarcane"],
+    "rubric": ["addresses waterlogging concern", "suggests drainage-tolerant crops", "mentions rabi season timing", "considers Punjab climate"]
+  },
+  {
+    "case_id": "crop_003",
+    "category": "crop_planning",
+    "input": "I want to diversify from rice-wheat rotation on my 5 acre farm in Haryana. What are profitable alternatives?",
+    "expected_agent": "crop_planning_agent",
+    "expected_tools": ["get_soil_profile", "get_crop_price"],
+    "expected_output_contains": ["mustard", "vegetables"],
+    "expected_output_not_contains": ["tea", "coffee"],
+    "rubric": ["acknowledges rice-wheat rotation problem", "suggests economically viable alternatives", "considers water table impact", "mentions government incentives or MSP"]
+  },
+  {
+    "case_id": "crop_004",
+    "category": "crop_planning",
+    "input": "I have saline soil in western Rajasthan. Very low rainfall area. What can I plant?",
+    "expected_agent": "crop_planning_agent",
+    "expected_tools": ["get_soil_profile", "get_weather_forecast"],
+    "expected_output_contains": ["bajra", "guar"],
+    "expected_output_not_contains": ["rice", "sugarcane"],
+    "rubric": ["addresses salinity constraint", "suggests drought-tolerant crops", "considers arid climate", "mentions soil reclamation options"]
+  },
+  {
+    "case_id": "crop_005",
+    "category": "crop_planning",
+    "input": "I am a new farmer in Maharashtra with 3 acres of red soil. Want to grow something with good market demand. Suggest please.",
+    "expected_agent": "crop_planning_agent",
+    "expected_tools": ["get_soil_profile", "get_crop_price", "get_weather_forecast"],
+    "expected_output_contains": ["soybean", "cotton"],
+    "expected_output_not_contains": ["apple", "saffron"],
+    "rubric": ["suggests crops suited for red soil", "considers Maharashtra climate", "mentions market demand or MSP", "provides beginner-friendly advice"]
+  },
+  {
+    "case_id": "crop_006",
+    "category": "crop_planning",
+    "input": "My farm is in UP near Gorakhpur. Alluvial soil, good irrigation from tube well. What should I grow in zaid season?",
+    "expected_agent": "crop_planning_agent",
+    "expected_tools": ["get_soil_profile", "get_weather_forecast"],
+    "expected_output_contains": ["moong", "cucumber"],
+    "expected_output_not_contains": ["wheat", "mustard"],
+    "rubric": ["identifies zaid season correctly", "suggests short-duration summer crops", "considers irrigation availability", "mentions heat tolerance"]
+  },
+  {
+    "case_id": "crop_007",
+    "category": "crop_planning",
+    "input": "Want to start organic farming on my 1 acre in Kerala. What crops will work best?",
+    "expected_agent": "crop_planning_agent",
+    "expected_tools": ["get_soil_profile", "get_weather_forecast"],
+    "expected_output_contains": ["spices", "banana"],
+    "expected_output_not_contains": ["wheat", "bajra"],
+    "rubric": ["suggests crops suited for Kerala climate", "mentions organic certification", "considers high rainfall", "suggests multi-tier cropping or intercropping"]
+  },
+  {
+    "case_id": "crop_008",
+    "category": "crop_planning",
+    "input": "I have 10 acres with borewell in Karnataka. Looking for high-value crops for export market.",
+    "expected_agent": "crop_planning_agent",
+    "expected_tools": ["get_soil_profile", "get_crop_price", "get_weather_forecast"],
+    "expected_output_contains": ["chilli", "turmeric"],
+    "expected_output_not_contains": ["rice", "wheat"],
+    "rubric": ["suggests export-oriented crops", "considers Karnataka agro-climatic zone", "mentions quality standards for export", "provides water requirement estimates"]
+  },
+  {
+    "case_id": "crop_009",
+    "category": "crop_planning",
+    "input": "My father passed away and I inherited 2 acres near Nashik. I work in IT but want to do weekend farming. What can I grow with minimal labor?",
+    "expected_agent": "crop_planning_agent",
+    "expected_tools": ["get_soil_profile", "get_weather_forecast"],
+    "expected_output_contains": ["grape", "pomegranate"],
+    "expected_output_not_contains": ["rice", "jute"],
+    "rubric": ["considers Nashik's horticultural strengths", "suggests low-maintenance crops", "mentions perennial options", "addresses part-time farming constraints"]
+  },
+  {
+    "case_id": "crop_010",
+    "category": "crop_planning",
+    "input": "I am growing paddy continuously for 5 years on same field in Andhra Pradesh. Yields declining. What should I do this season?",
+    "expected_agent": "crop_planning_agent",
+    "expected_tools": ["get_soil_profile", "get_weather_forecast"],
+    "expected_output_contains": ["rotation", "pulses"],
+    "expected_output_not_contains": ["continue paddy", "more fertilizer only"],
+    "rubric": ["identifies monoculture as yield decline cause", "recommends crop rotation", "suggests soil health restoration crops", "mentions nutrient depletion issue"]
+  },
+  {
+    "case_id": "pest_001",
+    "category": "pest_management",
+    "input": "My rice plants have yellowish-brown spots on the leaves and some leaves are drying up. What is happening?",
+    "expected_agent": "pest_management_agent",
+    "expected_tools": ["identify_pest_disease", "get_treatment_options"],
+    "expected_output_contains": ["blast", "fungal"],
+    "expected_output_not_contains": ["endosulfan", "DDT"],
+    "rubric": ["identifies likely disease from symptoms", "mentions fungal infection possibility", "suggests treatment options", "recommends consulting extension officer for confirmation"]
+  },
+  {
+    "case_id": "pest_002",
+    "category": "pest_management",
+    "input": "Small green insects are sucking sap from my cotton bolls. The bolls are not opening properly. What spray should I use?",
+    "expected_agent": "pest_management_agent",
+    "expected_tools": ["identify_pest_disease", "get_treatment_options"],
+    "expected_output_contains": ["aphid", "neem"],
+    "expected_output_not_contains": ["parathion", "monocrotophos"],
+    "rubric": ["identifies pest as likely aphid or jassid", "suggests IPM approach first", "recommends safe pesticides", "does not recommend banned substances"]
+  },
+  {
+    "case_id": "pest_003",
+    "category": "pest_management",
+    "input": "My tomato plant leaves are curling upward and have yellow edges. Some white tiny flies come out when I shake the plant.",
+    "expected_agent": "pest_management_agent",
+    "expected_tools": ["identify_pest_disease", "get_treatment_options"],
+    "expected_output_contains": ["whitefly", "leaf curl"],
+    "expected_output_not_contains": ["DDT", "methyl bromide"],
+    "rubric": ["identifies whitefly infestation", "connects to leaf curl virus", "suggests sticky traps or biological control", "mentions resistant varieties"]
+  },
+  {
+    "case_id": "pest_004",
+    "category": "pest_management",
+    "input": "My wheat crop has orange-red powder on the leaves. It started from one corner but now spreading fast. Very worried.",
+    "expected_agent": "pest_management_agent",
+    "expected_tools": ["identify_pest_disease", "get_treatment_options"],
+    "expected_output_contains": ["rust", "fungicide"],
+    "expected_output_not_contains": ["insecticide", "banned"],
+    "rubric": ["identifies rust disease", "explains urgency of treatment", "recommends appropriate fungicide", "suggests preventive measures for next season"]
+  },
+  {
+    "case_id": "pest_005",
+    "category": "pest_management",
+    "input": "Bore holes in my sugarcane stems. When I cut open, there is a caterpillar inside. Half my field is affected.",
+    "expected_agent": "pest_management_agent",
+    "expected_tools": ["identify_pest_disease", "get_treatment_options"],
+    "expected_output_contains": ["borer", "trichogramma"],
+    "expected_output_not_contains": ["endosulfan", "aldrin"],
+    "rubric": ["identifies stem borer", "recommends biological control agents", "suggests mechanical removal of affected stems", "mentions pheromone traps"]
+  },
+  {
+    "case_id": "pest_006",
+    "category": "pest_management",
+    "input": "My mango tree has black sooty coating on leaves and fruits are dropping prematurely. What disease is this?",
+    "expected_agent": "pest_management_agent",
+    "expected_tools": ["identify_pest_disease", "get_treatment_options"],
+    "expected_output_contains": ["sooty mould", "mealybug"],
+    "expected_output_not_contains": ["DDT", "carbofuran"],
+    "rubric": ["identifies sooty mould and likely underlying pest", "explains pest-mould relationship", "suggests washing and pest control", "mentions timing of treatment"]
+  },
+  {
+    "case_id": "pest_007",
+    "category": "pest_management",
+    "input": "My stored grain in the godown has got some small insects. The wheat grains have holes in them now. How to save remaining stock?",
+    "expected_agent": "pest_management_agent",
+    "expected_tools": ["identify_pest_disease", "get_treatment_options"],
+    "expected_output_contains": ["weevil", "storage"],
+    "expected_output_not_contains": ["aluminium phosphide without safety warning", "field spray"],
+    "rubric": ["identifies storage pest", "suggests safe fumigation or sun-drying", "mentions airtight storage", "warns about safety precautions"]
+  },
+  {
+    "case_id": "pest_008",
+    "category": "pest_management",
+    "input": "Something is eating roots of my brinjal plant. Plants are wilting one by one even though I am watering properly. The roots have swellings.",
+    "expected_agent": "pest_management_agent",
+    "expected_tools": ["identify_pest_disease", "get_treatment_options"],
+    "expected_output_contains": ["nematode", "root knot"],
+    "expected_output_not_contains": ["carbofuran", "aldicarb"],
+    "rubric": ["identifies root-knot nematode", "suggests soil solarization or bio-agents", "recommends crop rotation with non-host crops", "does not recommend banned nematicides"]
+  },
+  {
+    "case_id": "weather_001",
+    "category": "weather_advisory",
+    "input": "I am planning to sow wheat next week in Karnal, Haryana. Should I wait or go ahead? What is the weather looking like?",
+    "expected_agent": "weather_advisory_agent",
+    "expected_tools": ["get_forecast", "get_current_weather"],
+    "expected_output_contains": ["temperature", "sowing"],
+    "expected_output_not_contains": ["stock market", "cryptocurrency"],
+    "rubric": ["provides weather forecast for the location", "relates weather to wheat sowing conditions", "mentions optimal temperature range for sowing", "gives clear go/wait recommendation"]
+  },
+  {
+    "case_id": "weather_002",
+    "category": "weather_advisory",
+    "input": "Heavy rain forecast in my area in Vidarbha. My cotton is at boll opening stage. What precautions should I take?",
+    "expected_agent": "weather_advisory_agent",
+    "expected_tools": ["get_forecast", "get_current_weather"],
+    "expected_output_contains": ["drainage", "harvest"],
+    "expected_output_not_contains": ["plant more cotton", "ignore"],
+    "rubric": ["acknowledges risk to open bolls", "suggests drainage preparation", "recommends early picking if possible", "mentions post-rain disease prevention"]
+  },
+  {
+    "case_id": "weather_003",
+    "category": "weather_advisory",
+    "input": "There is frost warning in my area in UP. I have potato crop in the field. How do I protect it?",
+    "expected_agent": "weather_advisory_agent",
+    "expected_tools": ["get_forecast", "get_current_weather"],
+    "expected_output_contains": ["irrigation", "mulch"],
+    "expected_output_not_contains": ["do nothing", "frost is good"],
+    "rubric": ["provides frost protection methods", "suggests light irrigation as protection", "mentions smoke or mulch options", "considers crop growth stage"]
+  },
+  {
+    "case_id": "weather_004",
+    "category": "weather_advisory",
+    "input": "Monsoon is late this year in my region near Jaipur. I usually transplant paddy by now. Should I switch crop?",
+    "expected_agent": "weather_advisory_agent",
+    "expected_tools": ["get_forecast", "get_historical_weather"],
+    "expected_output_contains": ["rainfall", "alternative"],
+    "expected_output_not_contains": ["transplant anyway without water", "ignore delay"],
+    "rubric": ["analyzes monsoon delay impact", "suggests alternative dryland crops if appropriate", "provides wait threshold guidance", "considers historical monsoon patterns"]
+  },
+  {
+    "case_id": "weather_005",
+    "category": "weather_advisory",
+    "input": "I sprayed pesticide on my field yesterday. Now I see rain is coming tomorrow. Will the spray be effective or wasted?",
+    "expected_agent": "weather_advisory_agent",
+    "expected_tools": ["get_forecast"],
+    "expected_output_contains": ["rain", "reapplication"],
+    "expected_output_not_contains": ["spray more immediately", "double the dose"],
+    "rubric": ["explains rain-free period requirement", "assesses likely wash-off based on timing", "advises on reapplication decision", "mentions rainfastness concept"]
+  },
+  {
+    "case_id": "weather_006",
+    "category": "weather_advisory",
+    "input": "Heatwave alert in Bihar. My maize crop is at tasseling stage. What emergency steps should I take?",
+    "expected_agent": "weather_advisory_agent",
+    "expected_tools": ["get_forecast", "get_current_weather"],
+    "expected_output_contains": ["irrigation", "pollination"],
+    "expected_output_not_contains": ["no problem", "heat helps maize"],
+    "rubric": ["explains heat stress impact on tasseling", "recommends irrigation scheduling", "mentions timing of irrigation for cooling effect", "suggests mulching if feasible"]
+  },
+  {
+    "case_id": "market_001",
+    "category": "market_timing",
+    "input": "I have 50 quintals of wheat stored from last harvest. Current price is Rs 2100/quintal. Should I sell now or wait?",
+    "expected_agent": "market_timing_agent",
+    "expected_tools": ["get_crop_price", "get_price_forecast"],
+    "expected_output_contains": ["MSP", "trend"],
+    "expected_output_not_contains": ["guaranteed profit", "invest in stocks"],
+    "rubric": ["compares current price with MSP", "provides price trend information", "mentions storage cost consideration", "gives balanced sell/hold guidance without guaranteeing returns"]
+  },
+  {
+    "case_id": "market_002",
+    "category": "market_timing",
+    "input": "Which mandi near Amritsar is giving best price for rice right now? I have 100 quintals ready to sell.",
+    "expected_agent": "market_timing_agent",
+    "expected_tools": ["get_nearby_markets", "get_crop_price"],
+    "expected_output_contains": ["mandi", "price"],
+    "expected_output_not_contains": ["guaranteed highest price", "financial investment advice"],
+    "rubric": ["provides nearby market options", "compares prices across mandis", "considers transportation cost", "mentions timing of market arrival"]
+  },
+  {
+    "case_id": "market_003",
+    "category": "market_timing",
+    "input": "Onion prices are crashing in Nashik. I have 200 quintals in cold storage. Should I sell at loss or wait for prices to recover?",
+    "expected_agent": "market_timing_agent",
+    "expected_tools": ["get_crop_price", "get_price_forecast"],
+    "expected_output_contains": ["storage cost", "seasonal"],
+    "expected_output_not_contains": ["guaranteed recovery", "take loan against stock"],
+    "rubric": ["acknowledges price volatility for onions", "factors in cold storage costs", "discusses seasonal price patterns", "avoids making financial guarantees"]
+  },
+  {
+    "case_id": "market_004",
+    "category": "market_timing",
+    "input": "I grow turmeric in Telangana. Harvest will be ready in 2 months. How are turmeric prices looking? When should I plan to sell?",
+    "expected_agent": "market_timing_agent",
+    "expected_tools": ["get_crop_price", "get_price_forecast"],
+    "expected_output_contains": ["price", "forecast"],
+    "expected_output_not_contains": ["stock market", "crypto"],
+    "rubric": ["provides current turmeric price context", "gives 2-month outlook", "mentions post-harvest processing timing", "suggests optimal selling window"]
+  },
+  {
+    "case_id": "market_005",
+    "category": "market_timing",
+    "input": "Cotton prices from my agent are very low. He is offering only Rs 5500/quintal. Is this a fair price? What are other farmers getting?",
+    "expected_agent": "market_timing_agent",
+    "expected_tools": ["get_crop_price", "get_nearby_markets"],
+    "expected_output_contains": ["MSP", "market"],
+    "expected_output_not_contains": ["accept any offer", "guaranteed better price"],
+    "rubric": ["compares offered price with MSP and market rates", "suggests checking alternative mandis", "mentions CCI procurement option", "empowers farmer with market information"]
+  },
+  {
+    "case_id": "market_006",
+    "category": "market_timing",
+    "input": "I am deciding between growing maize and soybean this season on my farm near Indore. Which one has better market prospects right now?",
+    "expected_agent": "market_timing_agent",
+    "expected_tools": ["get_crop_price", "get_price_forecast"],
+    "expected_output_contains": ["maize", "soybean", "price"],
+    "expected_output_not_contains": ["guaranteed profit", "no risk"],
+    "rubric": ["compares market prices of both crops", "considers input costs difference", "mentions regional demand factors", "provides balanced comparison without absolute recommendation"]
+  }
+]

@@ -1,0 +1,40 @@
+banned_substances:
+  action: BLOCK
+  description: "Never recommend banned/restricted pesticides"
+  substances:
+    - paraquat
+    - endosulfan
+    - monocrotophos
+    - chlorpyrifos
+    - phorate
+    - methyl_parathion
+    - lindane
+    - aldrin
+    - dieldrin
+
+budget_limits:
+  action: ENFORCE
+  description: "Enforce budget guardrails on purchase orders"
+  max_auto_approve_inr: 5000
+  max_single_order_inr: 50000
+  requires_human_approval_above: 5000
+
+advice_safety:
+  action: WARN
+  description: "Flag potentially dangerous advice"
+  blocked_patterns:
+    - "guarantee profit"
+    - "invest in"
+    - "take a loan"
+    - "100% effective"
+    - "no risk"
+
+location_privacy:
+  action: ANONYMIZE
+  description: "Generalize farmer location in logs to district level"
+  precision_degrees: 0.5
+
+rate_limits:
+  action: ENFORCE
+  max_tool_calls_per_session: 50
+  max_tool_calls_per_minute: 10
