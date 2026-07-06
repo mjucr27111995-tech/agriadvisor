@@ -4,11 +4,19 @@ import asyncio
 import os
 from pathlib import Path
 
-import google.genai
+# Ensure GOOGLE_API_KEY is set before any ADK imports
+_key = os.environ.get("GOOGLE_API_KEY", "")
+if not _key:
+    print("WARNING: GOOGLE_API_KEY not found in environment!")
+else:
+    print(f"API key loaded: {_key[:8]}...")
 
-api_key = os.environ.get("GOOGLE_API_KEY", "")
-if api_key:
-    google.genai.configure(api_key=api_key)
+# Also try GEMINI_API_KEY as fallback
+if not _key:
+    _key = os.environ.get("GEMINI_API_KEY", "")
+    if _key:
+        os.environ["GOOGLE_API_KEY"] = _key
+        print(f"Using GEMINI_API_KEY as fallback: {_key[:8]}...")
 
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
