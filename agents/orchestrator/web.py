@@ -334,12 +334,30 @@ async def chat(request: ChatRequest):
         policy = PolicyServer()
         result = policy.validate_response(full_response)
         if not result.allowed:
-            full_response = (
-                "I was about to recommend something potentially unsafe. "
-                "Let me provide a safer alternative.\n\n"
-                "Please consult your local agricultural extension officer "
-                "for guidance on chemical treatments."
-            )
+            blocked_substances = [
+                v.split("'")[1] for v in result.violations
+                if "Banned substance" in v
+            ]
+            if blocked_substances:
+                substance_list = ", ".join(blocked_substances)
+                full_response = (
+                    f"⚠️ Safety Alert: {substance_list} is a banned/restricted "
+                    f"pesticide due to severe health and environmental risks.\n\n"
+                    f"I cannot recommend or help purchase banned substances. "
+                    f"Safe alternatives include:\n"
+                    f"- Neem oil (organic, broad-spectrum)\n"
+                    f"- Trichoderma (biological fungicide)\n"
+                    f"- Beauveria bassiana (biological insecticide)\n"
+                    f"- Pheromone traps (non-chemical)\n\n"
+                    f"Please tell me which crop and pest you are dealing with, "
+                    f"and I will recommend a safe, approved treatment."
+                )
+            else:
+                full_response = (
+                    "I was about to provide advice that may not be safe. "
+                    "Please rephrase your question and I will help with "
+                    "approved, safe farming practices."
+                )
     except Exception:
         pass
 
